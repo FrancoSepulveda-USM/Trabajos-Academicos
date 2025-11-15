@@ -1,0 +1,5 @@
+Franco Sepulveda, Parelelo:200 = Problema 3.2 ("loteria.cpp").
+
+Cinthya Magdalena, Parelelo:200 = Problema 3.3 ("tictactoe.cpp").
+
+Bastian Torres, Parelelo:200 = Problema 3.1 ("HashingL.hpp" y "HashingTTT.hpp").

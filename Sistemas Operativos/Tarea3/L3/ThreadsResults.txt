@@ -1,0 +1,4 @@
+Resultado SOLO Threads
+Palabra: VIKTORYTAPIA
+Tiempo[ms]: 79
+Tiempo[ns]: 78026600

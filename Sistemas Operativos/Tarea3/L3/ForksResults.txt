@@ -1,0 +1,4 @@
+Resultado SOLO Forks
+Palabra: VIKTORYTAPIA
+Tiempo[ms]: 52
+Tiempo[ns]: 52523100

@@ -1,0 +1,41 @@
+{% extends 'menu.html' %}
+
+{% block content %}
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/estilo_formulario_requerimiento.css' %}">
+</head>
+{% if vista == 1 %}
+<h1>Envie el texto que desea resumir</h1>
+<div> Notar que una vez enviado debe esperar dentro de la misma pagina para esperar la respuesta (Por motivos de testing).</div> 
+<div> En caso de no indicar la fuente se genara el resumen pero no se almacenara en la base de datos.</div> 
+
+<!--Nuevo-->
+{%if error_largo %}
+    <div style="color: red; font-weight: bold;">
+        El texto enviado es demasiado largo. Por favor, envíe un texto más corto.
+    </div>
+{% endif %}
+
+<form method='POST'>
+    {% csrf_token %}
+    <div class="form-group">
+        <label for="fuente" style="font-weight: bold; color: green;">Requerimiento:</label><br>
+        <select name="fuente" id="fuente" style="padding: 5px; border-radius: 5px; border: 2px solid black;">
+        <option value="aaa">---------</option>
+        {% for fuente in fuentes %}
+            <option value="{{ fuente.id }}">{{ fuente.enlace }}</option>
+        {% endfor %}
+        </select>
+        <label for="id_descripcion">Texto:</label><br>
+        <textarea class="form-group" name="texto" rows="4" cols="50"></textarea><br>        
+    </div>
+    <button type="submit" class="btn-submit">Resumir</button>
+</form>
+{% else %}
+<h1>Resumen generado mediante IA.</h1>
+<div>{{ resumen }}</div>
+{% endif %}
+{% endblock %}
